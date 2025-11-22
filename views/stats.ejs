@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stats for <%= link.code %></title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Stats for <%= link.code %></h1>
+    <p><strong>URL:</strong> <%= link.url %></p>
+    <p><strong>Clicks:</strong> <%= link.clicks %></p>
+    <p><strong>Last Clicked:</strong> <%= link.last_clicked || 'Never' %></p>
+    <p><strong>Created:</strong> <%= link.created_at %></p>
+  </div>
+</body>
+</html>

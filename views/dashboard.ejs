@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TinyLink Dashboard</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>TinyLink Dashboard</h1>
+    </header>
+    <form id="linkForm">
+      <input type="url" id="url" placeholder="Enter long URL" required>
+      <input type="text" id="customCode" placeholder="Custom code (optional, 6-8 chars)" pattern="^[A-Za-z0-9]{6,8}$">
+      <button type="submit" id="submitBtn">Create Link</button>
+      <p id="message"></p>
+    </form>
+    <input type="text" id="search" placeholder="Search by code or URL" value="<%= search %>">
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>URL</th>
+          <th>Clicks</th>
+          <th>Last Clicked</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="linksTable">
+        <% links.filter(link => link.code.includes(search) || link.url.includes(search)).forEach(link => { %>
+          <tr>
+            <td><button class="copy-btn" data-code="<%= link.code %>"><%= link.code %></button></td>
+            <td class="truncate"><%= link.url %></td>
+            <td><%= link.clicks %></td>
+            <td><%= link.last_clicked || 'Never' %></td>
+            <td><button class="delete-btn" data-code="<%= link.code %>">Delete</button></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+  <script src="/js/app.js"></script>
+</body>
+</html>
